@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ومضة - حمّل التطبيق</title>
+<style>
+:root{--bg:#050A1A;--bg2:#0B1B4D;--acc:#2563EB;--acc2:#38BDF8;--on:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));position:relative;overflow-x:hidden;transition:background .3s}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.o1{width:320px;height:320px;top:-80px;left:-80px;background:var(--acc)}.o2{width:280px;height:280px;bottom:40px;right:-90px;background:var(--acc2)}
+main{position:relative;max-width:560px;margin:0 auto;padding:28px 18px 36px;display:flex;flex-direction:column;gap:16px}
+header{text-align:center}header svg{width:96px;height:96px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))}
+h1{margin:10px 0 4px;font-size:36px}header p{margin:0;color:rgba(255,255,255,.78);font-size:14px;line-height:24px}
+.card{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:20px;backdrop-filter:blur(12px)}
+h2{margin:0 0 8px;font-size:17px}.badge{display:inline-block;background:var(--acc);color:var(--on);font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px}
+.ver{font-size:40px;font-weight:800;direction:ltr;text-align:right;margin:6px 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:12px;border-radius:18px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:var(--on);font-weight:800;font-size:16px;text-decoration:none}
+.muted{color:rgba(255,255,255,.72);font-size:13px;line-height:22px;margin:8px 0 0}
+ul.rel{list-style:none;margin:0;padding:0}ul.rel li{padding:10px 0;border-top:1px solid rgba(255,255,255,.2)}ul.rel li:first-child{border-top:0}
+ul.rel b{display:block}ul.rel span{color:rgba(255,255,255,.8);font-size:14px}
+.chips{display:flex;gap:8px}.chip{flex:1;min-height:48px;border:2px solid transparent;border-radius:16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.chip.on{border-color:#fff}
+ol{margin:0;padding:0 20px 0 0;line-height:28px;font-size:14px}footer{text-align:center;color:rgba(255,255,255,.7);font-size:13px}
+</style></head><body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<main>
+<header>
+<svg viewBox="0 0 108 108" role="img" aria-label="لوجو ومضة"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop id="g0" offset="0" stop-color="#050A1A"/><stop id="g1" offset="1" stop-color="#2563EB"/></linearGradient></defs>
+<rect width="108" height="108" rx="26" fill="url(#g)"/>
+<path id="s1" d="M54,22 C57,43 65,51 86,54 C65,57 57,65 54,86 C51,65 43,57 22,54 C43,51 51,43 54,22 Z" fill="#fff"/>
+<path id="s2" d="M80,26 C81,32 84,35 90,36 C84,37 81,40 80,46 C79,40 76,37 70,36 C76,35 79,32 80,26 Z" fill="#38BDF8"/></svg>
+<h1>ومضة</h1><p>مساعدك الشخصي على الأندرويد: مهام، ملاحظات، مواقيت الصلاة، بومودورو، طقس وشات ذكاء اصطناعي.</p>
+</header>
+<section class="card"><span class="badge">آخر إصدار</span><div class="ver" id="ver"></div>
+<a class="btn" href="wamda.apk" download>تحميل ومضة (APK)</a>
+<p class="muted">لو الموبايل سأل، اسمح بالتثبيت من المصدر ده، وبعدين اضغط «تثبيت».</p></section>
+<section class="card"><h2>سجل الإصدارات</h2><ul class="rel" id="rel"></ul></section>
+<section class="card"><h2>لون الموقع</h2><div class="chips" id="chips"></div></section>
+<section class="card"><h2>إزاي تنزّله</h2><ol><li>اضغط «تحميل ومضة».</li><li>افتح الملف من الإشعارات أو من الملفات.</li><li>اسمح بالتثبيت من المصدر لو طلب.</li><li>التطبيق نفسه هيقولك لما يبقى فيه تحديث.</li></ol></section>
+<footer>صناعة وتطوير معز رامي</footer>
+</main>
+<script src="releases.js"></script>
+<script>
+var T=[{n:'أزرق',bg:'#050A1A',bg2:'#0B1B4D',acc:'#2563EB',acc2:'#38BDF8',on:'#fff',dot:'#38BDF8',st:'#fff'},
+{n:'أحمر',bg:'#1A0505',bg2:'#4A0D0D',acc:'#DC2626',acc2:'#FB923C',on:'#fff',dot:'#FB923C',st:'#fff'},
+{n:'أصفر',bg:'#1A1400',bg2:'#4A3A00',acc:'#FACC15',acc2:'#F59E0B',on:'#171100',dot:'#B45309',st:'#171100'}];
+var R=window.RELEASES||[];document.getElementById('ver').textContent=R.length?R[0].v:'';
+document.getElementById('rel').innerHTML=R.map(function(r){return '<li><b>الإصدار '+r.v+'</b><span>'+r.note+'</span></li>'}).join('');
+function apply(i){var t=T[i],s=document.documentElement.style;s.setProperty('--bg',t.bg);s.setProperty('--bg2',t.bg2);s.setProperty('--acc',t.acc);s.setProperty('--acc2',t.acc2);s.setProperty('--on',t.on);
+document.getElementById('g0').setAttribute('stop-color',t.bg);document.getElementById('g1').setAttribute('stop-color',t.acc);document.getElementById('s1').setAttribute('fill',t.st);document.getElementById('s2').setAttribute('fill',t.dot);
+try{localStorage.setItem('wm-theme',i)}catch(e){}
+var c=document.getElementById('chips');c.innerHTML='';T.forEach(function(x,k){var b=document.createElement('button');b.className='chip'+(k===i?' on':'');b.style.background=x.acc;b.style.color=x.on;b.textContent=x.n+(k===i?' ✓':'');b.onclick=function(){apply(k)};c.appendChild(b)})}
+var saved=0;try{saved=parseInt(localStorage.getItem('wm-theme'))||0}catch(e){}apply(saved);
+</script></body></html>
